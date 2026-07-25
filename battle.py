@@ -4,6 +4,7 @@ import random
 
 def battle(player, enemy):
     print("-" * 30)
+    print("--- 🔔 БОЙ НАЧИНАЕТСЯ! ---")
     while player.is_alive() and enemy.is_alive():
         time.sleep(2.0)  # Пауза для драматизма
 
@@ -18,7 +19,7 @@ def battle(player, enemy):
         time.sleep(2.0)
         # --- Ход Врага ---
         enemy.attack(player)
-
+        print()
         # Проверка поражения
         if not player.is_alive():
             print(f"\n💀 {player.name} пал в бою... Game Over.")
@@ -42,4 +43,4 @@ def battle(player, enemy):
                 potion_name = "Больщое зелье здоровья"
             player.heal(potion_name,potion)  # Этот метод есть только у Hero и его наследников!
     print("-" * 30)
-    return ;
+    return 

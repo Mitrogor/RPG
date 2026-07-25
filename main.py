@@ -1,10 +1,10 @@
-from myClasses  import  Archer, Monster
+from myClasses  import  Paladin, Monster
 from battle import  battle
 
 
 
-hero = Archer("Soodre", 100, 15)
-monster = Monster('Spider', 70, 20)
+hero = Paladin("Soodre", 100, 10)
+monster = Monster('Ghost', 70, 20)
 
 print(hero)
 print(monster)

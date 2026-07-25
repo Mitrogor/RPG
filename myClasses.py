@@ -1,21 +1,45 @@
 import  random
 import time
-class Character:
-    def __init__(self, name, health, damage):
-        self.name = name            # Имя персонажи
-        self.health = health       # Текщее здоровье
-        self.max_health = health   # Запомним максимум
-        self.damage = damage        # Урон за атаку
 
-    def take_damage(self, amount):
-        self.health -= amount
-        if self.health < 0:
-            self.health = 0
-        print(f"💥{self.name} получил {amount} урона, осталось {self.health} HP")
+damage_types = {
+    "Phisical": ("Piercing",
+                "Slashing",
+                "Bludgeoning"),
+    "Magical": ("Fire",
+                "Water",
+                "Ligthing"),
+    "l": ("Piercing",
+                "Slashing",
+                "Bludgeoning") 
+}
+
+
+
+class Character:
+    def __init__(self, name, health, damage, armor = 0):
+        self.name = name            # Имя персонажи
+        self.health = health        # Текщее здоровье
+        self.max_health = health    # Запомним максимум
+        self.damage = damage        # Урон за атаку
+        self.armor = armor          # Текущий уровень брони
+
+    def take_damage(self, damage, damage_type= damage_types["Phisical"]):
+        
+        if damage_type == "phisical":
+            effective_amount = max(0, damage - self.armor)
+            self.health -= effective_amount
+            if self.health < 0:
+                self.health = 0
+        else:
+            effective_amount = damage
+            self.health -= damage
+            if self.health < 0:
+                self.health = 0
+        print(f"💥{self.name} получил {effective_amount} урона, осталось {self.health} HP")
 
     def attack(self, target):
         if self.is_alive:
-            print(f"⚔️{self.name} атакует {target.name}!")
+            print(f"⚔️ {self.name} атакует {target.name}!")
             target.take_damage(self.damage)
 
     def is_alive(self):
@@ -23,8 +47,6 @@ class Character:
 
     def __str__(self):
         return f"{self.name} (HP: {self.health}, Dmg: {self.damage})"
-
-
 
 
 class Hero(Character):
@@ -35,17 +57,29 @@ class Hero(Character):
             self.health = self.max_health
         print(f"✨ {self.name} применил {ability} и восстановил {heal_amount} HP. Теперь здоровья: {self.health}")
 
-
 class Monster(Character):
-    def attack(self, target):
+    def attack(self, target, damage_type="Piercing"):
         if random.random() < 0.3:
-            combo_strikes = 2
+            combo_strike =  self.damage * 2
+            self.Vampirism(target, combo_strike, "Necrotic")
             print(f"⚔️ {self.name} Ловким движением наносит двойной удар!!")
-            for _ in range(combo_strikes):
-                super().attack(target)
+            target.take_damage(combo_strike, "Necrotic")
         else:
-            super().attack(target)
+            self.Vampirism(target, self.damage, damage_type)
+            super().attack(target) 
 
+    def Vampirism(self, target, damage, damage_type):
+            
+            if damage_type == "Necrotic":
+                heal_multiplier = 1.2
+            elif damage_type == "Necrotic":
+                heal_multiplier = 0.5
+            else:
+                heal_multiplier = 1.0
+            vimp_bite = round(damage * 0.1 * heal_multiplier)
+            self.health = round(self.health + vimp_bite)
+            print(f" {self.name} применяет Вамперизм и вытягивает из {target.name}  {vimp_bite} HP!!")
+            target.take_damage(vimp_bite, )
 
 class Warrior(Hero):
     def attack(self, target):
@@ -57,13 +91,15 @@ class Warrior(Hero):
         else:
             super().attack(target)
 
-
 class Mage(Hero):
+    def __init__(self, name, health, damage, armor, damage_type = "magical"):
+        super().__init__(name, health, damage, armor)
+        self.damage_type = damage_type
+        self.armor = 2
     def attack(self, target):
         # Магия игнорирует обычную защиту (в будущем), и выглядит эпично
         print(f"🔥 {self.name} кастует Огненный Шар в {target.name}!")
-        target.take_damage(self.damage + 5)  # Маг бьет чуть больнее базового урона
-
+        target.take_damage(self.damage + 5, self.damage_type)  # Маг бьет чуть больнее базового урона
 
 class Archer(Hero):
     def attack(self, target):
@@ -76,3 +112,8 @@ class Archer(Hero):
         else:
             print(f"🏹 {self.name} Стрела попадает точно в цель!")
             target.take_damage(self.damage)
+
+class Paladin(Hero):
+    def __init__(self, name, health, damage, armor = 15, damage_type = "magical"):
+        super().__init__(name, health, damage, armor)
+        self.damage_type = damage_type
