@@ -1,4 +1,5 @@
-import  random
+import random
+from dataclasses import dataclass, field
 import time
 
 damage_types = {
@@ -14,14 +15,20 @@ damage_types = {
 }
 
 
-
+@dataclass
 class Character:
-    def __init__(self, name, health, damage, armor = 0):
-        self.name = name            # Имя персонажи
-        self.health = health        # Текщее здоровье
-        self.max_health = health    # Запомним максимум
-        self.damage = damage        # Урон за атаку
-        self.armor = armor          # Текущий уровень брони
+    name: str                   # Имя существа
+    health: int                 # Текщее здоровье
+    damage: int                 # Урон за атаку
+    armor: int = 0              # Текущий уровень брони
+    max_health: int | None = None
+
+    def __post_init__(self):
+        if self.max_health is None:
+            object.__setattr__(self, "max_health", self.health)
+    
+    def is_alive(self):
+            return self.health > 0
 
     def take_damage(self, damage, damage_type= damage_types["Phisical"]):
         
@@ -39,16 +46,15 @@ class Character:
 
     def attack(self, target):
         if self.is_alive:
-            print(f"⚔️ {self.name} атакует {target.name}!")
+            print(f"⚔️ {self.name} бьёт {target.name} на {self.damage} урона.")
             target.take_damage(self.damage)
 
-    def is_alive(self):
-        return self.health > 0
+    
 
     def __str__(self):
         return f"{self.name} (HP: {self.health}, Dmg: {self.damage})"
 
-
+@dataclass
 class Hero(Character):
     def heal(self, ability, heal_amount):
         self.health += heal_amount
@@ -57,12 +63,14 @@ class Hero(Character):
             self.health = self.max_health
         print(f"✨ {self.name} применил {ability} и восстановил {heal_amount} HP. Теперь здоровья: {self.health}")
 
+@dataclass
 class Monster(Character):
     def attack(self, target, damage_type="Piercing"):
         if random.random() < 0.3:
             combo_strike =  self.damage * 2
             self.Vampirism(target, combo_strike, "Necrotic")
-            print(f"⚔️ {self.name} Ловким движением наносит двойной удар!!")
+            print(f"⚔️ {self.name} Ловким движением наносит двойной удар и наносит {target.name} {combo_strike} урона!!")
+
             target.take_damage(combo_strike, "Necrotic")
         else:
             self.Vampirism(target, self.damage, damage_type)
@@ -81,6 +89,7 @@ class Monster(Character):
             print(f" {self.name} применяет Вамперизм и вытягивает из {target.name}  {vimp_bite} HP!!")
             target.take_damage(vimp_bite, )
 
+@dataclass
 class Warrior(Hero):
     def attack(self, target):
         # 20% шанс нанести критический урон (х2)
@@ -91,6 +100,7 @@ class Warrior(Hero):
         else:
             super().attack(target)
 
+@dataclass
 class Mage(Hero):
     def __init__(self, name, health, damage, armor, damage_type = "magical"):
         super().__init__(name, health, damage, armor)
@@ -101,6 +111,7 @@ class Mage(Hero):
         print(f"🔥 {self.name} кастует Огненный Шар в {target.name}!")
         target.take_damage(self.damage + 5, self.damage_type)  # Маг бьет чуть больнее базового урона
 
+@dataclass
 class Archer(Hero):
     def attack(self, target):
         # 20% шанс промахнуться.
@@ -113,7 +124,7 @@ class Archer(Hero):
             print(f"🏹 {self.name} Стрела попадает точно в цель!")
             target.take_damage(self.damage)
 
+@dataclass
 class Paladin(Hero):
-    def __init__(self, name, health, damage, armor = 15, damage_type = "magical"):
-        super().__init__(name, health, damage, armor)
-        self.damage_type = damage_type
+    armor = 15
+    damage_type = "magical"

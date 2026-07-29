@@ -5,7 +5,7 @@ import random
 def battle(player, enemy):
     print("-" * 30)
     print("--- 🔔 БОЙ НАЧИНАЕТСЯ! ---")
-    while player.is_alive() and enemy.is_alive():
+    while player.is_alive() and enemy.is_alive(): 
         time.sleep(2.0)  # Пауза для драматизма
 
         # --- Ход Игрока ---

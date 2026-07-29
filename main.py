@@ -9,4 +9,5 @@ monster = Monster('Ghost', 70, 20)
 print(hero)
 print(monster)
 
-battle(hero, monster)
+if __name__ == "__main__":
+    battle(hero, monster)
