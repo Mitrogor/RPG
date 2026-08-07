@@ -1,0 +1,24 @@
+{
+  "holy_strike": {
+    "display_name": "Священный удар",
+    "description": "Мощный удар, наносящий урон и слегка оглушающий цель.",
+    "type": "attack",
+    "base_damage": 15,
+    "damage_type": "physical",
+    "cooldown": 2,
+    "stat_multiplier": "strength",
+    "multiplier_value": 0.8
+    },
+  "prayer_to_Light":{
+    "display_name": "Молитва к свету",
+    "description": "Молитва исцеляющая раны",
+    "type": "spell",
+    "base_damage": 10,
+    "damage_type": "light",
+    "cooldown": 0,
+    "cost": 10,
+    "stat_multiplier": "intelligence",
+    "multiplier_value": 1.2
+    
+  }
+}

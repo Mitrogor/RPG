@@ -1,6 +1,4 @@
-import random
-from dataclasses import dataclass, field
-import time
+from data import  dataclass, Dict, Any, Path, json, random
 
 damage_types = {
     "Phisical": ("Piercing",
@@ -20,6 +18,7 @@ class Character:
     name: str                   # Имя существа
     health: int                 # Текщее здоровье
     damage: int                 # Урон за атаку
+    damage_type: str = "Piercing"
     armor: int = 0              # Текущий уровень брони
     max_health: int | None = None
 
@@ -31,8 +30,8 @@ class Character:
             return self.health > 0
 
     def take_damage(self, damage, damage_type= damage_types["Phisical"]):
-        
-        if damage_type == "phisical":
+                
+        if damage_type == "Piercing":
             effective_amount = max(0, damage - self.armor)
             self.health -= effective_amount
             if self.health < 0:
@@ -48,20 +47,21 @@ class Character:
         if self.is_alive:
             print(f"⚔️ {self.name} бьёт {target.name} на {self.damage} урона.")
             target.take_damage(self.damage)
+        self.ability_name = "attack"
 
     
 
     def __str__(self):
         return f"{self.name} (HP: {self.health}, Dmg: {self.damage})"
 
+
 @dataclass
 class Hero(Character):
-    def heal(self, ability, heal_amount):
-        self.health += heal_amount
-        # Не даем вылечиться выше максимума!
-        if self.health > self.max_health:
-            self.health = self.max_health
-        print(f"✨ {self.name} применил {ability} и восстановил {heal_amount} HP. Теперь здоровья: {self.health}")
+    pass
+
+
+
+
 
 @dataclass
 class Monster(Character):
@@ -89,6 +89,7 @@ class Monster(Character):
             print(f" {self.name} применяет Вамперизм и вытягивает из {target.name}  {vimp_bite} HP!!")
             target.take_damage(vimp_bite, )
 
+"""
 @dataclass
 class Warrior(Hero):
     def attack(self, target):
@@ -123,8 +124,4 @@ class Archer(Hero):
         else:
             print(f"🏹 {self.name} Стрела попадает точно в цель!")
             target.take_damage(self.damage)
-
-@dataclass
-class Paladin(Hero):
-    armor = 15
-    damage_type = "magical"
+"""
