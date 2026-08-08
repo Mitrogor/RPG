@@ -26,9 +26,9 @@ class Crusader(Hero):
             # Не даем вылечиться выше максимума!
             if self.health > self.max_health:
                 self.health = self.max_health
-            print(f"✨ {self.name} применил {ability} и восстановил {heal_amount} HP. Теперь здоровья: {self.health}")
             self.damage_type = 'Light'
             self.ability_name = "Молитва к свету"
+            print(f"✨ {self.name} применил {self.ability_name} и восстановил {heal_amount} HP. Теперь здоровья: {self.health}")
 
     ABILITY_MAP: Dict[str, Callable[[str, str], int]] = {
     "holy_strike": holy_strike,
